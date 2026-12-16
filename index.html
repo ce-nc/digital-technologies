@@ -1,1 +1,953 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Digital Technologies Learning Hub</title>
+
+<style>
+:root {
+  --navy: #101b35;
+  --blue: #2457d6;
+  --background: #f4f7fc;
+  --text: #172542;
+  --muted: #52627d;
+  --border: #dce4f1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ffbd47;
+  outline-offset: 3px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  background: var(--navy);
+  color: white;
+  padding: 28px 20px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #b8c8e5;
+  font-size: 13px;
+  margin-bottom: 40px;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 12px 14px;
+  margin-bottom: 7px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #dce7ff;
+}
+
+.sidebar nav a:hover {
+  background: #253858;
+}
+
+.sidebar-note {
+  margin-top: 45px;
+  padding: 18px;
+  border: 1px solid #405071;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #c7d5ef;
+}
+
+/* MAIN */
+
+.main {
+  min-width: 0;
+}
+
+.topbar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 35px;
+  font-weight: 700;
+}
+
+.content {
+  max-width: 1400px;
+  margin: auto;
+  padding: 35px;
+}
+
+/* HERO */
+
+.hero {
+  background: linear-gradient(
+    120deg,
+    #132447,
+    #1d459d,
+    #2877d6
+  );
+
+  color: white;
+  padding: 55px;
+  border-radius: 24px;
+  margin-bottom: 45px;
+}
+
+.hero-label {
+  color: #b9d3ff;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.15;
+  margin: 18px 0;
+  max-width: 750px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #e0ebff;
+  max-width: 650px;
+}
+
+.hero-button {
+  display: inline-block;
+  background: white;
+  color: #16449e;
+  padding: 13px 22px;
+  margin-top: 15px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.hero-button:hover {
+  background: #e8f0ff;
+}
+
+/* SECTIONS */
+
+.section {
+  margin-bottom: 45px;
+}
+
+.section h2 {
+  font-size: 27px;
+  margin-bottom: 5px;
+}
+
+.section-description {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+/* YEAR CARDS */
+
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.year-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 22px;
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.year-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px #172b4d20;
+}
+
+.year-number {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.year-card h3 {
+  margin: 8px 0;
+  font-size: 17px;
+}
+
+.year-card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* SEARCH AND FILTERS */
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.filters input,
+.filters select {
+  padding: 13px;
+  border: 1px solid #b9c9e1;
+  border-radius: 10px;
+  background: white;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.filters input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.filters select {
+  min-width: 160px;
+}
+
+/* RESOURCE CARDS */
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.resource-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 245px;
+}
+
+.resource-card h3 {
+  font-size: 19px;
+  line-height: 1.3;
+  margin: 15px 0 10px;
+}
+
+.resource-card p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+.badges {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: #eaf0fc;
+  color: #2450a3;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.badge.type {
+  background: #e8f7f2;
+  color: #087457;
+}
+
+.status {
+  margin-top: auto;
+  background: #fff5d9;
+  color: #825c12;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  align-self: flex-start;
+}
+
+.resource-link {
+  margin-top: auto;
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.resource-link:hover {
+  text-decoration: underline;
+}
+
+/* INFORMATION PANEL */
+
+.info-panel {
+  background: #eaf2ff;
+  border: 1px solid #bcd0f5;
+  border-radius: 16px;
+  padding: 25px;
+}
+
+.info-panel h2 {
+  margin-top: 0;
+}
+
+.info-panel p {
+  color: #324c78;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 45px;
+  padding: 20px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+  .year-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .resource-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    padding: 18px;
+  }
+
+  .sidebar nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+  }
+
+  .sidebar nav a {
+    white-space: nowrap;
+  }
+
+  .sidebar-note {
+    display: none;
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  .hero {
+    padding: 30px;
+  }
+
+  .year-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    padding: 15px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .year-card {
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+  <div class="logo">◈ Digital Technologies</div>
+
+  <div class="subtitle">
+    Learning Hub | Aotearoa NZ
+  </div>
+
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#years">Year Levels</a>
+    <a href="#resources">Resource Library</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <div class="sidebar-note">
+    <strong>Learn • Create • Innovate</strong>
+    <p>
+      Explore interactive challenges,
+      develop digital outcomes and
+      build your technological skills.
+    </p>
+  </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+<header class="topbar">
+  Digital Technologies / Learning Hub
+</header>
+
+<main class="content" id="home">
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-label">
+    Explore • Create • Innovate
+  </div>
+
+  <h1>
+    Build skills.<br>
+    Make something meaningful.
+  </h1>
+
+  <p>
+    Discover coding, web design, digital media,
+    databases and more.
+
+    Practical learning experiences inspired
+    by Aotearoa New Zealand.
+  </p>
+
+  <a href="#resources" class="hero-button">
+    Explore Learning Resources →
+  </a>
+
+</section>
+
+<!-- YEAR LEVELS -->
+
+<section class="section" id="years">
+
+  <h2>Choose Your Year Level</h2>
+
+  <p class="section-description">
+    Find learning activities designed for your course.
+  </p>
+
+  <div class="year-grid">
+
+    <button class="year-card" onclick="filterYear(9)">
+      <div class="year-number">09</div>
+      <h3>Year 9</h3>
+      <p>Digital Foundations</p>
+    </button>
+
+    <button class="year-card" onclick="filterYear(10)">
+      <div class="year-number">10</div>
+      <h3>Year 10</h3>
+      <p>Creative Technologies</p>
+    </button>
+
+    <button class="year-card" onclick="filterYear(11)">
+      <div class="year-number">11</div>
+      <h3>NCEA Level 1</h3>
+      <p>Programming, Web & HCI</p>
+    </button>
+
+    <button class="year-card" onclick="filterYear(12)">
+      <div class="year-number">12</div>
+      <h3>NCEA Level 2</h3>
+      <p>Design, Data & Projects</p>
+    </button>
+
+    <button class="year-card" onclick="filterYear(13)">
+      <div class="year-number">13</div>
+      <h3>NCEA Level 3</h3>
+      <p>Integrated Digital Solutions</p>
+    </button>
+
+  </div>
+
+</section>
+
+<!-- RESOURCE LIBRARY -->
+
+<section class="section" id="resources">
+
+  <h2>Resource Library</h2>
+
+  <p class="section-description">
+    Interactive challenges, learning studios
+    and assessment preparation.
+  </p>
+
+  <div class="filters">
+
+    <input
+      id="search"
+      type="search"
+      placeholder="Search resources..."
+      aria-label="Search resources"
+      oninput="renderResources()"
+    >
+
+    <select
+      id="yearFilter"
+      aria-label="Filter by year level"
+      onchange="renderResources()"
+    >
+      <option value="all">All Year Levels</option>
+      <option value="9">Year 9</option>
+      <option value="10">Year 10</option>
+      <option value="11">Year 11</option>
+      <option value="12">Year 12</option>
+      <option value="13">Year 13</option>
+    </select>
+
+    <select
+      id="typeFilter"
+      aria-label="Filter by resource type"
+      onchange="renderResources()"
+    >
+      <option value="all">All Resource Types</option>
+      <option value="Challenge">Challenges</option>
+      <option value="Studio">Learning Studios</option>
+      <option value="Revision">Revision</option>
+    </select>
+
+  </div>
+
+  <div
+    class="resource-grid"
+    id="resourceGrid"
+    aria-live="polite"
+  ></div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="info-panel" id="about">
+
+  <h2>Designed for Learning</h2>
+
+  <p>
+    This Digital Technologies Learning Hub supports
+    students from Year 9 through to NCEA Level 3.
+  </p>
+
+  <p>
+    Resources encourage computational thinking,
+    creativity, problem-solving, collaboration
+    and the development of authentic digital outcomes.
+  </p>
+
+  <p>
+    The hub also demonstrates good interface design,
+    including accessibility, consistency,
+    visual hierarchy and responsive layouts.
+  </p>
+
+</section>
+
+<footer>
+  Digital Technologies Learning Hub |
+  Aotearoa New Zealand
+</footer>
+
+</main>
+</div>
+</div>
+
+<script>
+
+/*
+  RESOURCE LIBRARY
+
+  To publish a new activity later,
+  add its GitHub Pages URL to the
+  corresponding resource.
+
+  Example:
+
+  url: "year-9/python/"
+*/
+
+const resources = [
+
+  // YEAR 9
+
+  {
+    year: 9,
+    type: "Challenge",
+    title: "Digital Citizenship Quest",
+    description:
+      "Explore online safety, digital footprints and responsible digital citizenship."
+  },
+
+  {
+    year: 9,
+    type: "Challenge",
+    title: "File Management Mission",
+    description:
+      "Practise organising files, folders, extensions and naming conventions."
+  },
+
+  {
+    year: 9,
+    type: "Studio",
+    title: "Python Foundations",
+    description:
+      "Learn sequence, selection and iteration through interactive programming activities."
+  },
+
+  {
+    year: 9,
+    type: "Studio",
+    title: "My First Website",
+    description:
+      "Design and develop a simple website using HTML and CSS."
+  },
+
+  // YEAR 10
+
+  {
+    year: 10,
+    type: "Studio",
+    title: "Digital Media Production",
+    description:
+      "Plan, storyboard, film and edit a collaborative short video project."
+  },
+
+  {
+    year: 10,
+    type: "Challenge",
+    title: "Python Debugging Detective",
+    description:
+      "Find programming errors, trace code and solve Python challenges."
+  },
+
+  {
+    year: 10,
+    type: "Studio",
+    title: "Web Development Lab",
+    description:
+      "Develop HTML and CSS skills through practical website challenges."
+  },
+
+  {
+    year: 10,
+    type: "Challenge",
+    title: "Tinkercad Design & Circuits",
+    description:
+      "Explore 3D modelling, electronic circuits and design thinking."
+  },
+
+  // YEAR 11
+
+  {
+    year: 11,
+    type: "Studio",
+    title: "AS92004 - Python Programming",
+    description:
+      "Develop programming skills and prepare for your NCEA assessment."
+  },
+
+  {
+    year: 11,
+    type: "Studio",
+    title: "AS92005 - Website Development",
+    description:
+      "Explore website planning, development, testing and refinement."
+  },
+
+  {
+    year: 11,
+    type: "Challenge",
+    title: "AS92006 - HCI Detective",
+    description:
+      "Investigate usability, accessibility and human-computer interaction."
+  },
+
+  // YEAR 12
+
+  {
+    year: 12,
+    type: "Studio",
+    title: "AS91891 - Follow Conventions",
+    description:
+      "Explore design conventions and their application in digital outcomes."
+  },
+
+  {
+    year: 12,
+    type: "Studio",
+    title: "AS91892 - MS Access Databases",
+    description:
+      "Learn relational database design, relationships, queries and testing."
+  },
+
+  {
+    year: 12,
+    type: "Studio",
+    title: "AS91893 - Web Development",
+    description:
+      "Develop and refine websites using appropriate development practices."
+  },
+
+  {
+    year: 12,
+    type: "Studio",
+    title: "AS91987 - Project Management",
+    description:
+      "Plan, monitor and manage the development of digital outcomes."
+  },
+
+  {
+    year: 12,
+    type: "Revision",
+    title: "AS91899 - Exam Revision",
+    description:
+      "Review key concepts and practise examination-style questions."
+  },
+
+  // YEAR 13
+
+  {
+    year: 13,
+    type: "Studio",
+    title: "AS91901 - Advanced Conventions",
+    description:
+      "Investigate advanced conventions and justify design decisions."
+  },
+
+  {
+    year: 13,
+    type: "Studio",
+    title: "AS91902 - Database Development",
+    description:
+      "Develop database solutions that support integrated digital outcomes."
+  },
+
+  {
+    year: 13,
+    type: "Studio",
+    title: "AS91903 - Web Development",
+    description:
+      "Develop sophisticated websites with database-backed functionality."
+  },
+
+  {
+    year: 13,
+    type: "Studio",
+    title: "AS91907 - Project Management",
+    description:
+      "Manage and evaluate the development of complex digital projects."
+  },
+
+  {
+    year: 13,
+    type: "Revision",
+    title: "AS91909 - Exam Revision",
+    description:
+      "Prepare for external assessment with revision and practice activities."
+  }
+
+];
+
+/* FILTER BY YEAR */
+
+function filterYear(year) {
+
+  document.getElementById("yearFilter").value = year;
+
+  document.getElementById("search").value = "";
+
+  document.getElementById("typeFilter").value = "all";
+
+  renderResources();
+
+  document.getElementById("resources")
+    .scrollIntoView({ behavior: "smooth" });
+
+}
+
+/* RENDER RESOURCES */
+
+function renderResources() {
+
+  const search =
+    document.getElementById("search")
+      .value.toLowerCase().trim();
+
+  const year =
+    document.getElementById("yearFilter").value;
+
+  const type =
+    document.getElementById("typeFilter").value;
+
+  const grid =
+    document.getElementById("resourceGrid");
+
+  grid.replaceChildren();
+
+  const filtered = resources.filter(resource => {
+
+    const matchesYear =
+      year === "all" ||
+      resource.year.toString() === year;
+
+    const matchesType =
+      type === "all" ||
+      resource.type === type;
+
+    const searchableText = [
+      resource.title,
+      resource.description,
+      resource.year,
+      resource.type
+    ].join(" ").toLowerCase();
+
+    const matchesSearch =
+      searchableText.includes(search);
+
+    return matchesYear &&
+           matchesType &&
+           matchesSearch;
+
+  });
+
+  if (filtered.length === 0) {
+
+    const message = document.createElement("p");
+
+    message.textContent =
+      "No resources match your search.";
+
+    grid.appendChild(message);
+
+    return;
+
+  }
+
+  filtered.forEach(resource => {
+
+    const card = document.createElement("article");
+    card.className = "resource-card";
+
+    const badges = document.createElement("div");
+    badges.className = "badges";
+
+    const yearBadge = document.createElement("span");
+    yearBadge.className = "badge";
+    yearBadge.textContent = "Year " + resource.year;
+
+    const typeBadge = document.createElement("span");
+    typeBadge.className = "badge type";
+    typeBadge.textContent = resource.type;
+
+    badges.append(yearBadge, typeBadge);
+
+    const title = document.createElement("h3");
+    title.textContent = resource.title;
+
+    const description = document.createElement("p");
+    description.textContent = resource.description;
+
+    card.append(badges, title, description);
+
+    if (resource.url) {
+
+      const link = document.createElement("a");
+
+      link.className = "resource-link";
+      link.href = resource.url;
+      link.textContent = "Open Activity →";
+
+      card.appendChild(link);
+
+    } else {
+
+      const status = document.createElement("span");
+
+      status.className = "status";
+      status.textContent = "Coming Soon";
+
+      card.appendChild(status);
+
+    }
+
+    grid.appendChild(card);
+
+  });
+
+}
+
+/* INITIALISE */
+
+renderResources();
+
+</script>
+
+</body>
+</html>
