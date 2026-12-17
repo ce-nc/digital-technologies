@@ -1,31 +1,47 @@
 <!DOCTYPE html>
 <html lang="en-NZ">
+
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Year 9 Python Foundations</title>
 
 <style>
+
 :root {
   --navy: #101b35;
   --blue: #2457d6;
-  --light: #f3f6fc;
-  --ink: #172542;
+  --background: #f3f6fc;
+  --text: #172542;
   --muted: #52627d;
+  --border: #dce4f2;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
-  background: var(--light);
-  color: var(--ink);
-  font: 16px/1.6 system-ui, Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.6;
 }
 
-button, input { font: inherit; }
+button,
+input {
+  font: inherit;
+}
 
-button { cursor: pointer; }
+button {
+  cursor: pointer;
+}
 
 button:focus-visible,
 a:focus-visible,
@@ -34,6 +50,2913 @@ input:focus-visible {
   outline-offset: 3px;
 }
 
+/* MAIN LAYOUT */
+
 .layout {
   display: grid;
-  grid-template-columns: 250px minmax(0, 
+  grid-template-columns: 255px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  background: var(--navy);
+  color: white;
+  padding: 25px 18px;
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.brand small {
+  display: block;
+  color: #aec3e8;
+  font-size: 13px;
+  font-weight: 400;
+  margin-top: 8px;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 8px;
+  margin-top: 35px;
+}
+
+.nav-button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #e5edff;
+  padding: 12px;
+  text-align: left;
+  width: 100%;
+}
+
+.nav-button:hover,
+.nav-button.active {
+  background: #28416d;
+}
+
+.sidebar-note {
+  margin-top: 35px;
+  border: 1px solid #405575;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 13px;
+  color: #c7d5ef;
+}
+
+/* MAIN CONTENT */
+
+.main {
+  min-width: 0;
+}
+
+.topbar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 17px 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar a {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.content {
+  max-width: 1150px;
+  margin: auto;
+  padding: 30px;
+}
+
+/* HERO */
+
+.hero {
+  background: linear-gradient(
+    120deg,
+    #13264c,
+    #286bd6
+  );
+
+  color: white;
+  padding: 42px;
+  border-radius: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.15;
+  margin: 12px 0;
+}
+
+.hero p {
+  color: #e3edff;
+  max-width: 650px;
+}
+
+.eyebrow {
+  color: #bdd5ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.stat {
+  background: #ffffff22;
+  border: 1px solid #ffffff44;
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* PANELS */
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 24px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* LEARNING CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.card {
+  background: #f9fbff;
+  border: 1px solid #d5dfef;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: left;
+  color: var(--text);
+  transition: background 0.2s;
+}
+
+.card:hover {
+  background: #edf4ff;
+  border-color: #4877d7;
+}
+
+.card strong {
+  display: block;
+  font-size: 19px;
+  margin: 10px 0;
+}
+
+.card small {
+  display: block;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  background: #e5efff;
+  color: #2454b0;
+  border-radius: 99px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* BUTTONS */
+
+.primary,
+.secondary {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: 750;
+}
+
+.primary {
+  background: var(--blue);
+  color: white;
+}
+
+.primary:hover {
+  background: #17449f;
+}
+
+.secondary {
+  background: #e8effc;
+  color: #1c4aab;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+/* LEARNING CONTENT */
+
+.callout {
+  background: #edf4ff;
+  border: 1px solid #c6d9fa;
+  padding: 20px;
+  border-radius: 13px;
+  margin-top: 22px;
+}
+
+.code {
+  background: #14223b;
+  color: #f2f7ff;
+  border-radius: 12px;
+  padding: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 15px/1.7 Consolas, monospace;
+}
+
+.question {
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.answers {
+  display: grid;
+  gap: 11px;
+  margin-top: 20px;
+}
+
+.answer {
+  background: #f8fbff;
+  border: 1px solid #c9d7ed;
+  border-radius: 11px;
+  padding: 14px 17px;
+  text-align: left;
+  color: var(--text);
+}
+
+.answer:hover {
+  background: #eaf2ff;
+}
+
+.answer.selected {
+  background: #e8f1ff;
+  border: 2px solid #285ec4;
+}
+
+/* PROGRESS */
+
+.progress {
+  height: 10px;
+  background: #e7edf6;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.progress div {
+  height: 100%;
+  background: #2b72d6;
+  transition: width 0.2s;
+}
+
+.feedback {
+  padding: 17px;
+  border-radius: 12px;
+  margin-top: 17px;
+  background: #eaf3ff;
+}
+
+.feedback.correct {
+  background: #e6f8ed;
+}
+
+.feedback.incorrect {
+  background: #fff3dc;
+}
+
+.hint {
+  background: #fff8e8;
+  border-left: 4px solid #e4ab39;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+/* TUTORIALS */
+
+.lesson-step {
+  border-bottom: 1px solid #e0e7f2;
+  padding: 12px 0;
+}
+
+.lesson-step strong {
+  display: block;
+  color: #2454b0;
+}
+
+/* PROGRESS SUMMARY */
+
+.review {
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 12px 0;
+}
+
+.name-input {
+  padding: 11px;
+  border: 1px solid #9cb1d2;
+  border-radius: 9px;
+  max-width: 100%;
+}
+
+footer {
+  color: #60708a;
+  font-size: 13px;
+  margin-top: 35px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 780px) {
+
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    padding: 16px;
+  }
+
+  .sidebar nav {
+    display: flex;
+    overflow-x: auto;
+    margin-top: 15px;
+  }
+
+  .nav-button {
+    white-space: nowrap;
+    width: auto;
+  }
+
+  .sidebar-note {
+    display: none;
+  }
+
+  .content {
+    padding: 16px;
+  }
+
+  .hero {
+    padding: 28px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    padding: 14px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .progress div,
+  .card {
+    transition: none;
+  }
+}
+
+@media print {
+  .sidebar,
+  .topbar,
+  .hero,
+  .actions {
+    display: none;
+  }
+
+  .layout {
+    display: block;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+  <div class="brand">
+    🐍 Python Foundations
+    <small>Year 9 · Digital Technologies</small>
+  </div>
+
+  <nav id="navigation" aria-label="Learning navigation">
+  </nav>
+
+  <div class="sidebar-note">
+    <strong>Think → Try → Learn</strong>
+    <p>
+      Start with everyday problem-solving.
+      Python comes next.
+    </p>
+  </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+<header class="topbar">
+
+  <strong>Think · Learn · Code</strong>
+
+  <a href="https://ce-nc.github.io/digital-technologies/">
+    ← Learning Hub
+  </a>
+
+</header>
+
+<main class="content">
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="eyebrow">
+    Your coding journey starts here
+  </div>
+
+  <h1>
+    Think first.<br>
+    Code with confidence.
+  </h1>
+
+  <p>
+    Learn computational thinking and Python programming
+    through guided lessons and interactive challenges.
+  </p>
+
+  <div class="stats">
+
+    <span class="stat" id="completedStat">
+      0 / 100 completed
+    </span>
+
+    <span class="stat" id="accuracyStat">
+      0 correct first tries
+    </span>
+
+  </div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section class="panel" id="home">
+
+  <h2>Welcome to Python Foundations</h2>
+
+  <p class="muted">
+    New to programming? Start with the guided lessons.
+    Then practise your understanding through challenges.
+  </p>
+
+  <div class="callout">
+
+    <h3>📘 Your 12-Lesson Python Course</h3>
+
+    <p>
+      Learn computational thinking, variables,
+      data types, input, output, operators,
+      decisions and loops.
+    </p>
+
+    <button class="primary" id="openTutorial">
+      Open Guided Lessons →
+    </button>
+
+  </div>
+
+  <h2 style="margin-top:30px">
+    Practice Pathways
+  </h2>
+
+  <div class="grid" id="levelGrid"></div>
+
+  <!-- SAVING PROGRESS -->
+
+  <div class="callout">
+
+    <h3>💾 Saving Your Work</h3>
+
+    <p>
+      Your progress saves automatically in this
+      browser when possible.
+    </p>
+
+    <p>
+      <strong>Save my progress</strong> downloads
+      a small backup file.
+    </p>
+
+    <p>
+      Keep the file somewhere safe, such as
+      your school Google Drive.
+    </p>
+
+    <p>
+      <strong>Load saved progress</strong> lets
+      you select that file later.
+    </p>
+
+    <div class="actions">
+
+      <button class="secondary" id="saveProgress">
+        ⬇ Save my progress
+      </button>
+
+      <button class="secondary" id="loadProgress">
+        ⬆ Load saved progress
+      </button>
+
+      <input
+        type="file"
+        id="fileInput"
+        accept=".json,application/json"
+        class="hidden"
+      >
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- GUIDED LESSONS -->
+
+<section class="panel hidden" id="tutorial">
+
+  <span class="badge" id="lessonCount"></span>
+
+  <h2 id="tutorialTitle"></h2>
+
+  <p id="tutorialGoal"></p>
+
+  <div class="callout">
+
+    <strong>Worked Example</strong>
+
+    <pre class="code" id="tutorialCode"></pre>
+
+    <p id="tutorialExplanation"></p>
+
+  </div>
+
+  <div id="tutorialActivities"></div>
+
+  <div class="actions">
+
+    <button class="secondary" id="previousLesson">
+      ← Previous
+    </button>
+
+    <button class="primary" id="nextLesson">
+      Next Lesson →
+    </button>
+
+    <button class="secondary" id="tutorialHome">
+      Back to Pathways
+    </button>
+
+  </div>
+
+</section>
+
+<!-- INTERACTIVE CHALLENGES -->
+
+<section class="panel hidden" id="activity">
+
+  <span class="badge" id="activityLevel"></span>
+
+  <h2 id="activityTitle"></h2>
+
+  <p id="questionNumber"></p>
+
+  <div
+    class="progress"
+    id="progressBar"
+    role="progressbar"
+    aria-label="Challenge position"
+    aria-valuemin="0"
+    aria-valuemax="20"
+  >
+    <div id="progressFill"></div>
+  </div>
+
+  <p class="question" id="questionText"></p>
+
+  <pre class="code hidden" id="questionCode"></pre>
+
+  <div
+    class="answers"
+    id="answerChoices"
+    role="radiogroup"
+    aria-label="Answer choices"
+  ></div>
+
+  <div class="hint hidden" id="hintBox"></div>
+
+  <div
+    class="feedback hidden"
+    id="feedback"
+    role="status"
+  ></div>
+
+  <div class="actions">
+
+    <button class="secondary" id="showHint">
+      Show Hint
+    </button>
+
+    <button class="primary" id="checkAnswer" disabled>
+      Check Answer
+    </button>
+
+    <button class="primary hidden" id="nextQuestion">
+      Next Challenge →
+    </button>
+
+    <button class="secondary" id="previousQuestion">
+      ← Previous
+    </button>
+
+    <button class="secondary" id="activityHome">
+      Pathways
+    </button>
+
+  </div>
+
+</section>
+
+<!-- STUDENT PROGRESS -->
+
+<section class="panel hidden" id="summary">
+
+  <h2>My Learning Progress</h2>
+
+  <p class="muted">
+    Review your achievements and choose
+    what to practise next.
+  </p>
+
+  <label for="studentName">
+    Your name (optional)
+  </label>
+
+  <br>
+
+  <input
+    class="name-input"
+    id="studentName"
+    maxlength="80"
+    placeholder="Your name"
+  >
+
+  <div id="progressReview"></div>
+
+  <div class="actions">
+
+    <button class="primary" id="summarySave">
+      ⬇ Save My Progress
+    </button>
+
+    <button class="secondary" id="printSummary">
+      Print Summary
+    </button>
+
+    <button class="secondary" id="resetProgress">
+      Reset Progress
+    </button>
+
+  </div>
+
+</section>
+
+<footer>
+  Python Foundations · Year 9 · Aotearoa New Zealand
+</footer>
+
+</main>
+</div>
+</div>
+
+<!-- JAVASCRIPT WILL BEGIN IN SECTION 2 -->
+
+<script>
+"use strict";
+  /* =====================================================
+   SECTION 2: GUIDED PYTHON LESSONS
+   12 lessons, approximately 60 minutes each
+===================================================== */
+
+const $ = id => document.getElementById(id);
+
+const topics = [
+  ["thinking", "Computational Thinking"],
+  ["syntax", "Python Language & Syntax"],
+  ["sequence", "Sequence"],
+  ["selection", "Selection"],
+  ["iteration", "Iteration"]
+];
+
+const lessons = [
+
+  // LESSON 1
+  {
+    title: "Thinking Like a Computer",
+
+    goal: "Understand algorithms and precise instructions.",
+
+    code: `1. Check your timetable
+2. Choose your books
+3. Pack your bag`,
+
+    explanation:
+      "An algorithm is a set of instructions used to solve a problem. " +
+      "The instructions must be clear and follow a logical order.",
+
+    task:
+      "Write instructions for a robot to move from your classroom " +
+      "to the library. Include directions and distances.",
+
+    test:
+      "Swap instructions with a partner. Ask them to follow " +
+      "the instructions exactly as written.",
+
+    reflect:
+      "Why can vague instructions cause problems?"
+  },
+
+  // LESSON 2
+  {
+    title: "Decomposition and Pattern Recognition",
+
+    goal: "Break large problems into smaller manageable tasks.",
+
+    code: `School Sports Day
+
+1. Choose events
+2. Organise teams
+3. Prepare equipment
+4. Create timetable
+5. Allocate helpers`,
+
+    explanation:
+      "Decomposition means breaking a complex problem into smaller parts. " +
+      "Pattern recognition means identifying similarities or repetition.",
+
+    task:
+      "Break the planning of a school event into at least six smaller tasks.",
+
+    test:
+      "Identify which tasks repeat for different events.",
+
+    reflect:
+      "How does decomposition make solving a large problem easier?"
+  },
+
+  // LESSON 3
+  {
+    title: "Logic and Decisions",
+
+    goal: "Understand conditions, decisions and testing.",
+
+    code: `IF temperature < 15
+    Wear a jacket
+ELSE
+    No jacket needed`,
+
+    explanation:
+      "A condition is something that can be true or false. " +
+      "Programs use conditions to decide what should happen next. " +
+      "This example is pseudocode, not Python.",
+
+    task:
+      "Draw a flowchart for deciding whether someone receives " +
+      "a discount at a school event.",
+
+    test:
+      "Test values below, exactly at and above the discount threshold.",
+
+    reflect:
+      "Why is it important to test both outcomes of a decision?"
+  },
+
+  // LESSON 4
+  {
+    title: "Your First Python Program",
+
+    goal: "Understand print(), comments and basic Python syntax.",
+
+    code: `print("Kia ora, Aotearoa!")
+
+# My first Python program`,
+
+    explanation:
+      "Python is a programming language. " +
+      "The print() function displays information. " +
+      "Text must be placed inside quotation marks. " +
+      "A # symbol introduces a comment.",
+
+    task:
+      "Open OnlineGDB or your class Python editor. " +
+      "Type the example and change the displayed message.",
+
+    test:
+      "Remove a quotation mark, run the program, " +
+      "observe the error and then repair it.",
+
+    reflect:
+      "What is the difference between Python code and its output?"
+  },
+
+  // LESSON 5
+  {
+    title: "Variables",
+
+    goal: "Store and update information using variables.",
+
+    code: `team = "Kea"
+points = 5
+
+print(team)
+print(points)
+
+points = points + 3
+print(points)`,
+
+    explanation:
+      "A variable stores information that a program can use. " +
+      "The = symbol assigns a value to a variable. " +
+      "A variable can be updated as the program runs.",
+
+    task:
+      "Create variables for a sports team name, score " +
+      "and number of players.",
+
+    test:
+      "Update the score twice. Predict the output before running.",
+
+    reflect:
+      "Why are meaningful variable names helpful?"
+  },
+
+  // LESSON 6
+  {
+    title: "Understanding Data Types",
+
+    goal: "Identify strings, integers, floats and Boolean values.",
+
+    code: `name = "Mia"
+age = 13
+price = 2.50
+is_open = True
+
+print(name)
+print(age)
+print(price)
+print(is_open)`,
+
+    explanation:
+      "A string (str) stores text. " +
+      "An integer (int) stores a whole number. " +
+      "A float stores a number with a decimal component. " +
+      "A Boolean (bool) stores True or False.",
+
+    task:
+      "Create four variables describing a school event. " +
+      "Use a string, integer, float and Boolean.",
+
+    test:
+      "Compare the values 13 and \"13\". " +
+      "Use type() to investigate their differences.",
+
+    reflect:
+      "Why does Python need different data types?"
+  },
+
+  // LESSON 7
+  {
+    title: "Input and Output",
+
+    goal: "Collect information from users and display responses.",
+
+    code: `name = input("What is your name? ")
+
+print("Kia ora", name)
+
+place = input("Favourite NZ place? ")
+
+print("You like", place)`,
+
+    explanation:
+      "The input() function allows a user to type information. " +
+      "The print() function displays output. " +
+      "Information collected using input() is initially stored as text.",
+
+    task:
+      "Create a program that asks for a name, age " +
+      "and favourite place in Aotearoa.",
+
+    test:
+      "Try different names, including names containing spaces.",
+
+    reflect:
+      "What happens to information entered by the user?"
+  },
+
+  // LESSON 8
+  {
+    title: "Operators and Calculations",
+
+    goal: "Use arithmetic operators and convert text into numbers.",
+
+    code: `tickets = int(input("Tickets? "))
+
+price = 4
+
+total = tickets * price
+
+print("Total cost: $", total)`,
+
+    explanation:
+      "Python supports arithmetic operators: " +
+      "+ addition, - subtraction, * multiplication, " +
+      "/ division, // floor division, % remainder " +
+      "and ** exponentiation. " +
+      "The int() function converts suitable text into an integer.",
+
+    task:
+      "Build a calculator for a school event. " +
+      "Each ticket costs $4.",
+
+    test:
+      "Test the program with 0, 1, 3 and 10 tickets.",
+
+    reflect:
+      "Why is int() needed when calculating with input?"
+  },
+
+  // LESSON 9
+  {
+    title: "Sequence and Program Tracing",
+
+    goal: "Understand how Python executes instructions in order.",
+
+    code: `score = 2
+
+score = score + 3
+
+score = score * 2
+
+print(score)`,
+
+    explanation:
+      "Sequence means instructions execute in order. " +
+      "A trace table records variable values as each line runs. " +
+      "The final output in this example is 10.",
+
+    task:
+      "Create a trace table showing the value of score " +
+      "after each instruction.",
+
+    test:
+      "Change the order of the calculations. " +
+      "Predict and compare the results.",
+
+    reflect:
+      "Why does the order of instructions matter?"
+  },
+
+  // LESSON 10
+  {
+    title: "Selection: Making Decisions",
+
+    goal: "Use if, elif and else statements.",
+
+    code: `temperature = 18
+
+if temperature < 15:
+    print("Cold")
+
+elif temperature < 22:
+    print("Mild")
+
+else:
+    print("Warm")`,
+
+    explanation:
+      "Selection allows a program to make decisions. " +
+      "The if statement checks a condition. " +
+      "elif checks another condition if earlier ones were false. " +
+      "else handles the remaining possibilities. " +
+      "Indentation identifies the instructions in each block.",
+
+    task:
+      "Create a program recommending clothing " +
+      "based on the temperature.",
+
+    test:
+      "Test temperatures of 14, 15, 21 and 22 degrees.",
+
+    reflect:
+      "What happens when none of the if or elif conditions is true?"
+  },
+
+  // LESSON 11
+  {
+    title: "Iteration: Repeating Instructions",
+
+    goal: "Use for loops, while loops and range().",
+
+    code: `for n in range(3):
+    print("Kia ora")
+
+count = 1
+
+while count <= 3:
+    print(count)
+    count = count + 1`,
+
+    explanation:
+      "Iteration means repeating instructions. " +
+      "A for loop can repeat a known number of times. " +
+      "range(3) generates 0, 1 and 2. " +
+      "A while loop repeats while its condition remains true.",
+
+    task:
+      "Create a program that prints a school cheer five times. " +
+      "Then create a countdown using a loop.",
+
+    test:
+      "Change the range values and predict the number of repetitions. " +
+      "Check that your while loop eventually stops.",
+
+    reflect:
+      "Why are loops better than writing the same instructions repeatedly?"
+  },
+
+  // LESSON 12
+  {
+    title: "Build, Test and Improve",
+
+    goal: "Combine sequence, selection and iteration in a program.",
+
+    code: `score = 0
+
+for question in range(3):
+
+    answer = input("Type yes: ")
+
+    if answer == "yes":
+        score = score + 1
+
+print("Score:", score)`,
+
+    explanation:
+      "A complete program can combine variables, input, output, " +
+      "selection and iteration. " +
+      "Programs should be planned, tested and improved.",
+
+    task:
+      "Design and build a three-question quiz about Aotearoa. " +
+      "Award points for correct answers.",
+
+    test:
+      "Test correct answers, incorrect answers " +
+      "and unexpected user input. " +
+      "Ask a partner to test your program.",
+
+    reflect:
+      "What did you improve after testing your program?"
+  }
+
+];
+
+/* =====================================================
+   END OF SECTION 2
+   SECTION 3 WILL ADD THE QUESTION BANK
+===================================================== */
+  /* =====================================================
+   SECTION 3: INTERACTIVE QUESTION BANK
+
+   5 pathways
+   20 questions per pathway
+   100 questions in total
+
+   Question format:
+   - section
+   - question
+   - optional Python code
+   - four possible answers
+   - correct answer
+   - explanation
+   - hint
+===================================================== */
+
+const questions = [];
+
+function addQuestion(
+  section,
+  question,
+  code,
+  options,
+  answer,
+  explanation,
+  hint
+) {
+
+  questions.push({
+    section: section,
+    prompt: question,
+    code: code,
+    options: options,
+    answer: answer,
+    why: explanation,
+    hint: hint || "Read carefully and trace the steps."
+  });
+
+}
+
+/* =====================================================
+   PATHWAY 1: COMPUTATIONAL THINKING
+===================================================== */
+
+const thinkingQuestions = [
+
+  {
+    q: "A school is organising a hangi. Which approach best demonstrates decomposition?",
+    options: [
+      "Separate the project into ingredients, equipment, cooking and serving",
+      "Give every student exactly the same job",
+      "Begin cooking without planning",
+      "Ask one student to complete every task"
+    ],
+    answer: 0,
+    why: "Decomposition breaks a complex problem into smaller manageable tasks."
+  },
+
+  {
+    q: "A robot must move three squares east and two squares north. Which sequence reaches the destination?",
+    options: [
+      "East 2, North 3",
+      "East 3, North 2",
+      "West 3, North 2",
+      "North 1, East 3"
+    ],
+    answer: 1,
+    why: "The robot must move exactly three squares east and two north."
+  },
+
+  {
+    q: "You are creating a system to identify overdue library books. Which information is essential?",
+    options: [
+      "The colour of the book",
+      "The height of the bookshelf",
+      "The due date and whether the book was returned",
+      "The student's favourite book genre"
+    ],
+    answer: 2,
+    why: "Abstraction means identifying information relevant to solving the problem."
+  },
+
+  {
+    q: "An algorithm says: IF raining, take a jacket. ELSE take a sunhat. It is raining. What happens?",
+    options: [
+      "Take a sunhat",
+      "Take both",
+      "Take nothing",
+      "Take a jacket"
+    ],
+    answer: 3,
+    why: "The condition is true, so the first branch is followed."
+  },
+
+  {
+    q: "A robot is instructed to move forward until it reaches a wall. What important instruction is missing?",
+    options: [
+      "What to do when the wall is reached",
+      "What colour the wall is",
+      "The name of the robot",
+      "The age of the robot"
+    ],
+    answer: 0,
+    why: "A complete algorithm needs to handle stopping conditions."
+  },
+
+  {
+    q: "Two sandwiches cost $5 each and a juice costs $3. What total should an algorithm calculate?",
+    options: [
+      "$8",
+      "$13",
+      "$10",
+      "$16"
+    ],
+    answer: 1,
+    why: "Two sandwiches cost $10. Adding $3 gives $13."
+  },
+
+  {
+    q: "A robot faces north. It turns right and then left. Which direction is it facing?",
+    options: [
+      "East",
+      "West",
+      "North",
+      "South"
+    ],
+    answer: 2,
+    why: "Right from north is east. Left from east returns to north."
+  },
+
+  {
+    q: "A bus route lists stops in the wrong order. What is the best debugging approach?",
+    options: [
+      "Change every stop",
+      "Delete the entire route",
+      "Ignore the mistake",
+      "Trace the stops to find the first incorrect step"
+    ],
+    answer: 3,
+    why: "Debugging involves identifying where actual behaviour differs from expected behaviour."
+  },
+
+  {
+    q: "A weather app records a temperature every hour. Which design is most efficient?",
+    options: [
+      "Use a repeated procedure",
+      "Write unrelated instructions each hour",
+      "Avoid recording the time",
+      "Record only one temperature"
+    ],
+    answer: 0,
+    why: "Repeated tasks can be represented using iteration."
+  },
+
+  {
+    q: "Which test might reveal a problem in a school lunch-ordering algorithm?",
+    options: [
+      "An ordinary order",
+      "An order containing zero items",
+      "Changing the font",
+      "Changing the background colour"
+    ],
+    answer: 1,
+    why: "Testing boundary cases such as zero can reveal errors."
+  },
+
+  {
+    q: "A discount applies when someone purchases MORE THAN three tickets. Which quantity is particularly important to test?",
+    options: [
+      "10",
+      "20",
+      "3",
+      "100"
+    ],
+    answer: 2,
+    why: "Testing three tickets checks whether the boundary is handled correctly."
+  },
+
+  {
+    q: "Why is the instruction 'repeat until finished' potentially unclear?",
+    options: [
+      "It is too short",
+      "It contains no numbers",
+      "It is written in English",
+      "Finished is not precisely defined"
+    ],
+    answer: 3,
+    why: "An algorithm needs a clear and testable stopping condition."
+  },
+
+  {
+    q: "The shortest route to school is closed. Which route should a navigation algorithm choose?",
+    options: [
+      "The shortest available route",
+      "The closed route",
+      "Any random route",
+      "The longest route"
+    ],
+    answer: 0,
+    why: "An algorithm must consider constraints as well as efficiency."
+  },
+
+  {
+    q: "Which pair of names is correctly sorted alphabetically?",
+    options: [
+      "Zoe, Aroha",
+      "Aroha, Maia",
+      "Tui, Hana",
+      "Wiremu, Rangi"
+    ],
+    answer: 1,
+    why: "A comes before M in alphabetical order."
+  },
+
+  {
+    q: "Which question produces a Boolean answer?",
+    options: [
+      "What is your name?",
+      "How old are you?",
+      "Is the student present?",
+      "Which school do you attend?"
+    ],
+    answer: 2,
+    why: "Boolean conditions have True or False answers."
+  },
+
+  {
+    q: "What should follow a decision diamond in a flowchart?",
+    options: [
+      "A random number",
+      "Only one path",
+      "A list of colours",
+      "True and False paths"
+    ],
+    answer: 3,
+    why: "A decision needs to account for both possible outcomes."
+  },
+
+  {
+    q: "A game starts at zero points. Correct answers add 10 and wrong answers remove 5. What is the score after correct, wrong, correct?",
+    options: [
+      "15",
+      "25",
+      "5",
+      "30"
+    ],
+    answer: 0,
+    why: "The score changes from 0 to 10, then 5, then 15."
+  },
+
+  {
+    q: "What inputs should a reusable algorithm for calculating rectangle area accept?",
+    options: [
+      "Colour and shape name",
+      "Length and width",
+      "Only a fixed area",
+      "Only the perimeter"
+    ],
+    answer: 1,
+    why: "Rectangle area is calculated by multiplying length by width."
+  },
+
+  {
+    q: "A digital sign displays OPEN between 9:00 and 17:00. Which times are especially important to test?",
+    options: [
+      "12:00 and 13:00",
+      "10:00 and 11:00",
+      "Exactly 9:00 and 17:00",
+      "14:00 and 15:00"
+    ],
+    answer: 2,
+    why: "Boundary testing checks whether the start and end times are handled correctly."
+  },
+
+  {
+    q: "Which is the strongest reason to choose one algorithm over another?",
+    options: [
+      "It contains the most instructions",
+      "It looks complicated",
+      "It was written first",
+      "It meets requirements and passes relevant tests"
+    ],
+    answer: 3,
+    why: "Algorithms should be evaluated against requirements and testing evidence."
+  }
+
+];
+
+thinkingQuestions.forEach(item => {
+
+  addQuestion(
+    "thinking",
+    item.q,
+    "",
+    item.options,
+    item.options[item.answer],
+    item.why,
+    "Try drawing, tracing or testing the situation."
+  );
+
+});
+
+/* =====================================================
+   PATHWAY 2: PYTHON LANGUAGE AND SYNTAX
+===================================================== */
+
+const syntaxQuestions = [
+
+  [
+    "What does this program display?",
+    'print("Kia ora")',
+    ["Kia ora", "print", "Nothing", "Error"],
+    "Kia ora",
+    "print() displays text inside quotation marks."
+  ],
+
+  [
+    "What type of information is stored in name?",
+    'name = "Aroha"',
+    ["Integer", "String", "Float", "Boolean"],
+    "String",
+    "Text inside quotation marks is a string."
+  ],
+
+  [
+    "What data type is the value 13?",
+    "age = 13",
+    ["String", "Float", "Integer", "Boolean"],
+    "Integer",
+    "An integer is a whole number."
+  ],
+
+  [
+    "What data type is the value 2.5?",
+    "price = 2.5",
+    ["Integer", "String", "Boolean", "Float"],
+    "Float",
+    "A float represents a floating-point number."
+  ],
+
+  [
+    "What data type is True?",
+    "ready = True",
+    ["Boolean", "String", "Integer", "Float"],
+    "Boolean",
+    "Boolean values are True or False."
+  ],
+
+  [
+    "What does the + operator do here?",
+    "print(2 + 3)",
+    ["Subtract", "Add", "Multiply", "Divide"],
+    "Add",
+    "The + operator adds numerical values."
+  ],
+
+  [
+    "What does this program display?",
+    "print(4 * 3)",
+    ["7", "43", "12", "1"],
+    "12",
+    "The * operator performs multiplication."
+  ],
+
+  [
+    "Which symbol is used for subtraction?",
+    "total = 10 - 4",
+    ["+", "*", "/", "-"],
+    "-",
+    "The - operator subtracts values."
+  ],
+
+  [
+    "What does this program display?",
+    "print(8 / 2)",
+    ["4.0", "4", "16", "2"],
+    "4.0",
+    "In Python 3, / produces a floating-point result."
+  ],
+
+  [
+    "What does this program display?",
+    'print("Hi" + "!")',
+    ["Hi + !", "Hi!", "Hi", "Error"],
+    "Hi!",
+    "The + operator can join strings."
+  ],
+
+  [
+    "What does ** mean in Python?",
+    "print(3 ** 2)",
+    ["Multiplication", "Division", "Exponentiation", "Remainder"],
+    "Exponentiation",
+    "3 ** 2 means three squared."
+  ],
+
+  [
+    "What does the % operator calculate?",
+    "print(7 % 3)",
+    ["Division", "Multiplication", "Addition", "Remainder"],
+    "Remainder",
+    "7 divided by 3 leaves a remainder of 1."
+  ],
+
+  [
+    "What does // do in Python?",
+    "print(10 // 3)",
+    ["Floor division", "Normal division", "Multiplication", "Exponentiation"],
+    "Floor division",
+    "Floor division rounds the quotient down to the next integer."
+  ],
+
+  [
+    "What does this program display?",
+    "print(type(5).__name__)",
+    ["str", "int", "float", "bool"],
+    "int",
+    "The value 5 is an integer."
+  ],
+
+  [
+    "What does this program display?",
+    'print(type("5").__name__)',
+    ["int", "float", "str", "bool"],
+    "str",
+    "The quotation marks make the value a string."
+  ],
+
+  [
+    "What does this comparison produce?",
+    "print(5 > 3)",
+    ["5", "3", "False", "True"],
+    "True",
+    "Five is greater than three."
+  ],
+
+  [
+    "What does this comparison produce?",
+    "print(5 == 3)",
+    ["False", "True", "5", "3"],
+    "False",
+    "The == operator checks whether values are equal."
+  ],
+
+  [
+    "What does != mean?",
+    "print(5 != 3)",
+    ["Equal to", "Not equal to", "Greater than", "Less than"],
+    "Not equal to",
+    "The != operator checks whether values are different."
+  ],
+
+  [
+    "What does len() do?",
+    'print(len("Kea"))',
+    ["Converts text", "Prints text", "Counts characters", "Creates a variable"],
+    "Counts characters",
+    "len() returns the number of characters in a string."
+  ],
+
+  [
+    "What does this program display?",
+    'print(int("4") + 2)',
+    ["42", "4", "Error", "6"],
+    "6",
+    "int() converts the string into an integer before addition."
+  ]
+
+];
+
+syntaxQuestions.forEach(item => {
+
+  addQuestion(
+    "syntax",
+    item[0],
+    item[1],
+    item[2],
+    item[3],
+    item[4],
+    "Check the syntax, data types and operators."
+  );
+
+});
+
+/* =====================================================
+   PATHWAY 3: SEQUENCE
+   20 PROGRAM TRACING CHALLENGES
+===================================================== */
+
+const sequenceQuestions = [
+
+  [2, 3],
+  [4, 6],
+  [5, 7],
+  [8, 2],
+  [9, 4],
+  [3, 8],
+  [6, 5],
+  [7, 9],
+  [10, 3],
+  [12, 4],
+  [15, 2],
+  [11, 6],
+  [14, 5],
+  [13, 7],
+  [16, 3],
+  [18, 4],
+  [20, 5],
+  [21, 6],
+  [24, 3],
+  [25, 8]
+
+];
+
+sequenceQuestions.forEach(([a,b],index) => {
+
+  const result = a + b;
+
+  const code =
+`a = ${a}
+b = ${b}
+
+print(a + b)`;
+
+  const options = [
+    String(result),
+    String(a),
+    String(b),
+    String(result + 5)
+  ];
+
+  // Ensure four different answers.
+  const unique = [...new Set(options)];
+
+  let extra = result + 10;
+
+  while (unique.length < 4) {
+    if (!unique.includes(String(extra))) {
+      unique.push(String(extra));
+    }
+    extra++;
+  }
+
+  addQuestion(
+    "sequence",
+    "What number will this program display?",
+    code,
+    unique,
+    String(result),
+    `The program adds ${a} and ${b}, giving ${result}.`,
+    "Follow the instructions from top to bottom."
+  );
+
+});
+
+/* =====================================================
+   PATHWAY 4: SELECTION
+   20 CONDITIONAL CHALLENGES
+===================================================== */
+
+const selectionQuestions = [
+
+  [8, 13],
+  [10, 13],
+  [12, 13],
+  [13, 13],
+  [15, 13],
+
+  [3, 5],
+  [4, 5],
+  [5, 5],
+  [6, 5],
+  [9, 5],
+
+  [12, 15],
+  [14, 15],
+  [15, 15],
+  [17, 15],
+  [20, 15],
+
+  [2, 10],
+  [7, 10],
+  [10, 10],
+  [11, 10],
+  [18, 10]
+
+];
+
+selectionQuestions.forEach(([score,threshold]) => {
+
+  const passes = score >= threshold;
+
+  const code =
+`score = ${score}
+
+if score >= ${threshold}:
+    print("Pass")
+else:
+    print("Keep trying")`;
+
+  addQuestion(
+    "selection",
+    "What message will the program display?",
+    code,
+    [
+      "Pass",
+      "Keep trying",
+      "Both messages",
+      "No output"
+    ],
+    passes ? "Pass" : "Keep trying",
+    `The condition ${score} >= ${threshold} is ${
+      passes ? "True" : "False"
+    }.`,
+    "Check whether the score is greater than or equal to the threshold."
+  );
+
+});
+
+/* =====================================================
+   PATHWAY 5: ITERATION
+   20 LOOP CHALLENGES
+===================================================== */
+
+const iterationQuestions = [
+
+  2,3,4,5,6,
+  7,8,9,10,11,
+  12,13,14,15,16,
+  17,18,19,20,21
+
+];
+
+iterationQuestions.forEach(times => {
+
+  const code =
+`for n in range(${times}):
+    print("Kia ora")`;
+
+  addQuestion(
+    "iteration",
+    "How many times will the message be displayed?",
+    code,
+    [
+      String(times),
+      String(times - 1),
+      String(times + 1),
+      "0"
+    ],
+    String(times),
+    `range(${times}) produces ${times} iterations.`,
+    "Remember that range starts counting at zero."
+  );
+
+});
+
+/* =====================================================
+   END OF SECTION 3
+
+   Total questions:
+   Computational Thinking: 20
+   Language and Syntax: 20
+   Sequence: 20
+   Selection: 20
+   Iteration: 20
+
+   TOTAL: 100
+
+   SECTION 4 WILL ADD:
+   - Navigation
+   - Shuffled answers
+   - Question checking
+   - Feedback
+   - Progress tracking
+   - Saving and loading
+===================================================== */
+  /* =====================================================
+   SECTION 4: APPLICATION FUNCTIONALITY
+
+   Navigation
+   Guided lessons
+   Randomised answers
+   Answer checking
+   Hints and explanations
+   Progress tracking
+   Save and restore
+===================================================== */
+
+const storageKey = "python-foundations-year9-v3";
+
+let progress = {
+  done: {},
+  first: {},
+  name: ""
+};
+
+let currentTopic = "thinking";
+let questionPosition = 0;
+let lessonPosition = 0;
+
+let selectedAnswer = null;
+let questionSolved = false;
+let attempted = false;
+
+/* =====================================================
+   LOAD SAVED PROGRESS
+===================================================== */
+
+try {
+
+  const saved = JSON.parse(
+    localStorage.getItem(storageKey)
+  );
+
+  if (
+    saved &&
+    typeof saved === "object" &&
+    saved.done &&
+    saved.first
+  ) {
+    progress = saved;
+  }
+
+} catch (error) {
+
+  console.warn("Saved progress unavailable.");
+
+}
+
+/* =====================================================
+   SAVE PROGRESS IN THE BROWSER
+===================================================== */
+
+function saveLocally() {
+
+  try {
+
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify(progress)
+    );
+
+  } catch (error) {
+
+    console.warn("Browser storage unavailable.");
+
+  }
+
+}
+
+/* =====================================================
+   SHOW DIFFERENT APPLICATION SECTIONS
+===================================================== */
+
+function showSection(id) {
+
+  const sections = [
+    "home",
+    "tutorial",
+    "activity",
+    "summary"
+  ];
+
+  sections.forEach(name => {
+
+    $(name).classList.toggle(
+      "hidden",
+      name !== id
+    );
+
+  });
+
+  if (id === "summary") {
+    renderSummary();
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "auto"
+  });
+
+}
+
+/* =====================================================
+   UPDATE DASHBOARD STATISTICS
+===================================================== */
+
+function updateStats() {
+
+  const completed = Object.values(
+    progress.done
+  ).filter(Boolean).length;
+
+  const correct = Object.values(
+    progress.first
+  ).filter(Boolean).length;
+
+  $("completedStat").textContent =
+    completed + " / 100 completed";
+
+  $("accuracyStat").textContent =
+    correct + " correct first tries";
+
+}
+
+/* =====================================================
+   RENDER THE DASHBOARD
+===================================================== */
+
+function renderHome() {
+
+  const grid = $("levelGrid");
+
+  grid.replaceChildren();
+
+  topics.forEach(([key, title], index) => {
+
+    const completed = questions.filter(
+      (question, questionIndex) => {
+
+        return (
+          question.section === key &&
+          progress.done[questionIndex]
+        );
+
+      }
+    ).length;
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "card";
+
+    const badge = document.createElement("span");
+
+    badge.className = "badge";
+    badge.textContent = "Pathway " + (index + 1);
+
+    const heading = document.createElement("strong");
+
+    heading.textContent = title;
+
+    const detail = document.createElement("small");
+
+    detail.textContent =
+      completed + " / 20 completed";
+
+    button.append(
+      badge,
+      heading,
+      detail
+    );
+
+    button.addEventListener("click", () => {
+      startTopic(key);
+    });
+
+    grid.appendChild(button);
+
+  });
+
+  showSection("home");
+
+}
+
+/* =====================================================
+   GUIDED LESSONS
+===================================================== */
+
+function renderLesson() {
+
+  const lesson = lessons[lessonPosition];
+
+  $("lessonCount").textContent =
+    "Lesson " + (lessonPosition + 1) + " of 12";
+
+  $("tutorialTitle").textContent =
+    lesson.title;
+
+  $("tutorialGoal").textContent =
+    "Learning goal: " + lesson.goal;
+
+  $("tutorialCode").textContent =
+    lesson.code;
+
+  $("tutorialExplanation").textContent =
+    lesson.explanation;
+
+  const area = $("tutorialActivities");
+
+  area.replaceChildren();
+
+  const steps = [
+
+    [
+      "10 minutes · Starter",
+      "Discuss the learning goal and predict what the example does."
+    ],
+
+    [
+      "15 minutes · Learn",
+      "Read the explanation and work through the example."
+    ],
+
+    [
+      "20 minutes · Practise",
+      lesson.task
+    ],
+
+    [
+      "10 minutes · Test and improve",
+      lesson.test
+    ],
+
+    [
+      "5 minutes · Reflect",
+      lesson.reflect
+    ]
+
+  ];
+
+  steps.forEach(([title, text]) => {
+
+    const div = document.createElement("div");
+
+    div.className = "lesson-step";
+
+    const heading = document.createElement("strong");
+
+    heading.textContent = title;
+
+    const paragraph = document.createElement("p");
+
+    paragraph.textContent = text;
+
+    div.append(
+      heading,
+      paragraph
+    );
+
+    area.appendChild(div);
+
+  });
+
+  $("previousLesson").disabled =
+    lessonPosition === 0;
+
+  $("nextLesson").textContent =
+    lessonPosition === 11
+      ? "Return to First Lesson"
+      : "Next Lesson →";
+
+  showSection("tutorial");
+
+}
+
+/* =====================================================
+   GET QUESTIONS FOR THE CURRENT TOPIC
+===================================================== */
+
+function topicIndices() {
+
+  return questions.map((question, index) => {
+
+    return question.section === currentTopic
+      ? index
+      : -1;
+
+  }).filter(index => index >= 0);
+
+}
+
+/* =====================================================
+   SHUFFLE ANSWERS
+
+   Fisher-Yates shuffle ensures answer positions
+   are randomised each time a question loads.
+===================================================== */
+
+function shuffle(array) {
+
+  const result = array.slice();
+
+  for (let i = result.length - 1; i > 0; i--) {
+
+    const j = Math.floor(
+      Math.random() * (i + 1)
+    );
+
+    [
+      result[i],
+      result[j]
+    ] = [
+      result[j],
+      result[i]
+    ];
+
+  }
+
+  return result;
+
+}
+
+/* =====================================================
+   START A PRACTICE PATHWAY
+===================================================== */
+
+function startTopic(key) {
+
+  currentTopic = key;
+
+  questionPosition = 0;
+
+  renderQuestion();
+
+  showSection("activity");
+
+}
+
+/* =====================================================
+   DISPLAY A QUESTION
+===================================================== */
+
+function renderQuestion() {
+
+  const index = topicIndices()[questionPosition];
+
+  const question = questions[index];
+
+  selectedAnswer = null;
+  questionSolved = false;
+  attempted = false;
+
+  const topicNumber = topics.findIndex(
+    topic => topic[0] === currentTopic
+  ) + 1;
+
+  $("activityLevel").textContent =
+    "Pathway " + topicNumber;
+
+  $("activityTitle").textContent =
+    topics.find(
+      topic => topic[0] === currentTopic
+    )[1];
+
+  $("questionNumber").textContent =
+    "Challenge " +
+    (questionPosition + 1) +
+    " of 20";
+
+  $("questionText").textContent =
+    question.prompt;
+
+  $("questionCode").textContent =
+    question.code;
+
+  $("questionCode").classList.toggle(
+    "hidden",
+    !question.code
+  );
+
+  $("progressBar").setAttribute(
+    "aria-valuenow",
+    questionPosition + 1
+  );
+
+  $("progressFill").style.width =
+    ((questionPosition + 1) * 5) + "%";
+
+  $("hintBox").textContent =
+    question.hint;
+
+  $("hintBox").classList.add("hidden");
+
+  $("feedback").classList.add("hidden");
+
+  $("checkAnswer").disabled = true;
+
+  $("checkAnswer").classList.remove("hidden");
+
+  $("nextQuestion").classList.add("hidden");
+
+  $("nextQuestion").textContent =
+    questionPosition === 19
+      ? "View Progress →"
+      : "Next Challenge →";
+
+  const box = $("answerChoices");
+
+  box.replaceChildren();
+
+  // Randomise the displayed answer positions.
+  const randomAnswers = shuffle(
+    question.options
+  );
+
+  randomAnswers.forEach((answer, index) => {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+
+    button.className = "answer";
+
+    button.textContent =
+      String.fromCharCode(65 + index) +
+      ". " +
+      answer;
+
+    button.setAttribute(
+      "role",
+      "radio"
+    );
+
+    button.setAttribute(
+      "aria-checked",
+      "false"
+    );
+
+    button.addEventListener("click", () => {
+
+      if (questionSolved) return;
+
+      selectedAnswer = answer;
+
+      box.querySelectorAll("button").forEach(
+        otherButton => {
+
+          otherButton.classList.remove(
+            "selected"
+          );
+
+          otherButton.setAttribute(
+            "aria-checked",
+            "false"
+          );
+
+        }
+      );
+
+      button.classList.add("selected");
+
+      button.setAttribute(
+        "aria-checked",
+        "true"
+      );
+
+      $("checkAnswer").disabled = false;
+
+    });
+
+    box.appendChild(button);
+
+  });
+
+}
+
+/* =====================================================
+   CHECK THE STUDENT'S ANSWER
+===================================================== */
+
+function checkAnswer() {
+
+  if (
+    selectedAnswer === null ||
+    questionSolved
+  ) {
+    return;
+  }
+
+  const index = topicIndices()[questionPosition];
+
+  const question = questions[index];
+
+  const correct =
+    selectedAnswer === question.answer;
+
+  // Record the first attempt only once.
+  if (!attempted) {
+
+    if (!(index in progress.first)) {
+
+      progress.first[index] = correct;
+
+    }
+
+    attempted = true;
+
+  }
+
+  const feedback = $("feedback");
+
+  feedback.className =
+    "feedback " +
+    (correct ? "correct" : "incorrect");
+
+  feedback.replaceChildren();
+
+  const heading = document.createElement("strong");
+
+  heading.textContent = correct
+    ? "Correct! Ka pai!"
+    : "Not quite. Try again.";
+
+  const explanation = document.createElement("p");
+
+  explanation.textContent = correct
+    ? question.why
+    : "Hint: " + question.hint;
+
+  feedback.append(
+    heading,
+    explanation
+  );
+
+  if (correct) {
+
+    progress.done[index] = true;
+
+    questionSolved = true;
+
+    $("checkAnswer").classList.add("hidden");
+
+    $("nextQuestion").classList.remove("hidden");
+
+    $("answerChoices")
+      .querySelectorAll("button")
+      .forEach(button => {
+
+        button.disabled = true;
+
+      });
+
+  } else {
+
+    selectedAnswer = null;
+
+    $("checkAnswer").disabled = true;
+
+    $("answerChoices")
+      .querySelectorAll("button")
+      .forEach(button => {
+
+        button.classList.remove("selected");
+
+        button.setAttribute(
+          "aria-checked",
+          "false"
+        );
+
+      });
+
+  }
+
+  saveLocally();
+
+  updateStats();
+
+}
+
+/* =====================================================
+   STUDENT PROGRESS SUMMARY
+===================================================== */
+
+function renderSummary() {
+
+  const area = $("progressReview");
+
+  area.replaceChildren();
+
+  topics.forEach(([key, title]) => {
+
+    const completed = questions.filter(
+      (question, index) => {
+
+        return (
+          question.section === key &&
+          progress.done[index]
+        );
+
+      }
+    ).length;
+
+    const div = document.createElement("div");
+
+    div.className = "review";
+
+    const heading = document.createElement("strong");
+
+    heading.textContent =
+      title +
+      ": " +
+      completed +
+      "/20 completed";
+
+    const paragraph = document.createElement("p");
+
+    paragraph.textContent =
+      completed === 20
+        ? "All challenges completed. Ka pai!"
+        : "Keep practising. You can return at any time.";
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+
+    button.className = "secondary";
+
+    button.textContent =
+      "Practise This Pathway";
+
+    button.addEventListener("click", () => {
+      startTopic(key);
+    });
+
+    div.append(
+      heading,
+      paragraph,
+      button
+    );
+
+    area.appendChild(div);
+
+  });
+
+  $("studentName").value =
+    progress.name || "";
+
+}
+
+/* =====================================================
+   DOWNLOAD STUDENT PROGRESS
+
+   Students see "Save My Progress".
+   The technical file format is hidden from them.
+===================================================== */
+
+function downloadProgress() {
+
+  const data = {
+
+    app: "Year 9 Python Foundations",
+
+    version: 3,
+
+    ...progress
+
+  };
+
+  const blob = new Blob(
+
+    [
+      JSON.stringify(data, null, 2)
+    ],
+
+    {
+      type: "application/json"
+    }
+
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+
+  link.download =
+    "my-python-progress.json";
+
+  document.body.appendChild(link);
+
+  link.click();
+
+  link.remove();
+
+  setTimeout(() => {
+
+    URL.revokeObjectURL(url);
+
+  }, 1000);
+
+}
+
+/* =====================================================
+   RESTORE STUDENT PROGRESS
+===================================================== */
+
+async function restoreProgress(event) {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  try {
+
+    if (file.size > 100000) {
+
+      throw new Error("File too large");
+
+    }
+
+    const saved = JSON.parse(
+      await file.text()
+    );
+
+    if (
+
+      saved.app !== "Year 9 Python Foundations" ||
+
+      saved.version !== 3 ||
+
+      !saved.done ||
+
+      !saved.first ||
+
+      typeof saved.done !== "object" ||
+
+      typeof saved.first !== "object" ||
+
+      Array.isArray(saved.done) ||
+
+      Array.isArray(saved.first)
+
+    ) {
+
+      throw new Error("Invalid progress file");
+
+    }
+
+    const confirmed = confirm(
+      "Replace your current progress with this saved backup?"
+    );
+
+    if (!confirmed) return;
+
+    const valid = new Set(
+
+      questions.map(
+        (_, index) => String(index)
+      )
+
+    );
+
+    progress = {
+
+      done: Object.fromEntries(
+
+        Object.entries(saved.done).filter(
+
+          ([key, value]) =>
+
+            valid.has(key) &&
+            value === true
+
+        )
+
+      ),
+
+      first: Object.fromEntries(
+
+        Object.entries(saved.first).filter(
+
+          ([key, value]) =>
+
+            valid.has(key) &&
+            typeof value === "boolean"
+
+        )
+
+      ),
+
+      name: typeof saved.name === "string"
+        ? saved.name.slice(0, 80)
+        : ""
+
+    };
+
+    saveLocally();
+
+    updateStats();
+
+    renderHome();
+
+    alert(
+      "Your saved progress has been loaded. Welcome back!"
+    );
+
+  } catch (error) {
+
+    alert(
+      "That file could not be loaded. " +
+      "Please select a valid Python Foundations progress file."
+    );
+
+  } finally {
+
+    $("fileInput").value = "";
+
+  }
+
+}
+
+/* =====================================================
+   BUILD SIDEBAR NAVIGATION
+===================================================== */
+
+const navigation = $("navigation");
+
+function addNavigationButton(text, action) {
+
+  const button = document.createElement("button");
+
+  button.type = "button";
+
+  button.className = "nav-button";
+
+  button.textContent = text;
+
+  button.addEventListener(
+    "click",
+    action
+  );
+
+  navigation.appendChild(button);
+
+}
+
+addNavigationButton(
+  "🏠 Dashboard",
+  renderHome
+);
+
+addNavigationButton(
+  "📘 Guided Lessons",
+  () => {
+
+    lessonPosition = 0;
+
+    renderLesson();
+
+  }
+);
+
+topics.forEach(([key, title], index) => {
+
+  addNavigationButton(
+
+    (index + 1) + ". " + title,
+
+    () => startTopic(key)
+
+  );
+
+});
+
+addNavigationButton(
+  "🏅 My Progress",
+  () => showSection("summary")
+);
+
+/* =====================================================
+   CONNECT BUTTONS
+===================================================== */
+
+// Open guided lessons.
+
+$("openTutorial").addEventListener("click", () => {
+
+  lessonPosition = 0;
+
+  renderLesson();
+
+});
+
+// Previous lesson.
+
+$("previousLesson").addEventListener("click", () => {
+
+  lessonPosition = Math.max(
+    0,
+    lessonPosition - 1
+  );
+
+  renderLesson();
+
+});
+
+// Next lesson.
+
+$("nextLesson").addEventListener("click", () => {
+
+  lessonPosition =
+    (lessonPosition + 1) % lessons.length;
+
+  renderLesson();
+
+});
+
+// Return from lessons.
+
+$("tutorialHome").addEventListener(
+  "click",
+  renderHome
+);
+
+// Show hint.
+
+$("showHint").addEventListener("click", () => {
+
+  $("hintBox").classList.remove("hidden");
+
+});
+
+// Check answer.
+
+$("checkAnswer").addEventListener(
+  "click",
+  checkAnswer
+);
+
+// Next challenge.
+
+$("nextQuestion").addEventListener("click", () => {
+
+  if (questionPosition === 19) {
+
+    showSection("summary");
+
+  } else {
+
+    questionPosition++;
+
+    renderQuestion();
+
+  }
+
+});
+
+// Previous challenge.
+
+$("previousQuestion").addEventListener("click", () => {
+
+  if (questionPosition > 0) {
+
+    questionPosition--;
+
+    renderQuestion();
+
+  } else {
+
+    renderHome();
+
+  }
+
+});
+
+// Return to dashboard.
+
+$("activityHome").addEventListener(
+  "click",
+  renderHome
+);
+
+// Download progress.
+
+$("saveProgress").addEventListener(
+  "click",
+  downloadProgress
+);
+
+$("summarySave").addEventListener(
+  "click",
+  downloadProgress
+);
+
+// Open file selector.
+
+$("loadProgress").addEventListener("click", () => {
+
+  $("fileInput").click();
+
+});
+
+// Restore saved progress.
+
+$("fileInput").addEventListener(
+  "change",
+  restoreProgress
+);
+
+// Student name.
+
+$("studentName").addEventListener("input", event => {
+
+  progress.name =
+    event.target.value.slice(0, 80);
+
+  saveLocally();
+
+});
+
+// Print summary.
+
+$("printSummary").addEventListener("click", () => {
+
+  window.print();
+
+});
+
+// Reset progress.
+
+$("resetProgress").addEventListener("click", () => {
+
+  const confirmed = confirm(
+    "Clear all saved challenge results on this device?"
+  );
+
+  if (!confirmed) return;
+
+  progress.done = {};
+
+  progress.first = {};
+
+  saveLocally();
+
+  updateStats();
+
+  renderSummary();
+
+});
+
+/* =====================================================
+   START APPLICATION
+===================================================== */
+
+// Check that the question bank contains 100 questions.
+
+if (questions.length !== 100) {
+
+  console.warn(
+    "Expected 100 questions, found " +
+    questions.length
+  );
+
+}
+
+// Display the dashboard.
+
+updateStats();
+
+renderHome();
+
+/* =====================================================
+   END OF SECTION 4
+===================================================== */
+
+</script>
+
+</body>
+</html>
